@@ -52,7 +52,7 @@ console.log("Final URL:", axiosInstance.defaults.baseURL + "/auth/sign-in");
     return (
         <div className="container">
             <h2>SignUp Form</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} method="POST">
 
                 <label>Name</label>
                 <input
@@ -96,7 +96,7 @@ console.log("Final URL:", axiosInstance.defaults.baseURL + "/auth/sign-in");
 
                 <button type='submit'
                     disabled={loading}>
-                    {loading ? "loading" : "Signup"}
+                    {loading ? "loading" : "SignUp"}
                 </button>
             </form>
             <p>Already have an account

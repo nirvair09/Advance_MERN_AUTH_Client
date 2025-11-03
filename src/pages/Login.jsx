@@ -4,7 +4,7 @@ import axiosInstance from "../api/axiosInstance";
 
 const Login = () => {
 
-    const navigae = useNavigate();
+    const navigate = useNavigate();
 
     const [form, setForm] = useState({ email: "", password: "" });
     const [loading, setLoading] = useState(false);
@@ -19,7 +19,7 @@ const Login = () => {
             // console.log(res.data.user);
             localStorage.setItem("token", res.data.token);
             localStorage.setItem("UserData",JSON.stringify(res.data.user));
-            navigae("/dashboard");
+            navigate("/dashboard");
         } catch (err) {
             alert(err?.response?.data?.message || "Login failed");
         }
@@ -31,7 +31,7 @@ const Login = () => {
     return (
         <div className='container'>
             <h2>Login Form</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} method='POST'>
                 {/* <label>Name</label>
             <input
             name='name'
@@ -61,7 +61,7 @@ const Login = () => {
                 <button
                     type='submit'
                     disabled={loading}
-                   >{loading ? "Loading" : "Login"}</button>
+                   >{loading ? "Loading" : "LogIn"}</button>
 
             </form>
             <p>Dont have an account,create one now!!
