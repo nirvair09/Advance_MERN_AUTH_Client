@@ -16,8 +16,9 @@ const Login = () => {
         setLoading(true);
         try {
             const res = await axiosInstance.post("/auth/log-in", form);
-            // console.log(res.data);
+            // console.log(res.data.user);
             localStorage.setItem("token", res.data.token);
+            localStorage.setItem("UserData",JSON.stringify(res.data.user));
             navigae("/dashboard");
         } catch (err) {
             alert(err?.response?.data?.message || "Login failed");

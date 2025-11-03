@@ -9,7 +9,7 @@ import Signup from './pages/Signup'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
 import Dashboard from './pages/Dashboard'
-
+import ProtectedRoute from './components/ProtectedRoute'
 function App() {
 
   return (
@@ -21,11 +21,12 @@ function App() {
           <Route path='/login' element={<Login />} />
           <Route path="/signup" element={<Signup />} />
          
-          {/* <Route path="/forget-password" element={<ForgotPassword />} />
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+{/*     
+          <Route path="/forget-password" element={<ForgotPassword />} />
           <Route path="/reset/:resetPasswordToken" element={<ResetPassword />} />
-          <Route path="/verify/:token" element={<Verify />} />
+          <Route path="/verify/:token" element={<Verify />} /> */}
 
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} /> */}
 
         </Routes>
       </div>
