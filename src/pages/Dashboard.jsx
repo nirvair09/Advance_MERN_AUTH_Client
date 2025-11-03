@@ -4,13 +4,7 @@ import axiosInstance from '../api/axiosInstance'
 const Dashboard = () => {
   const [user,setUser] = useState(null);
   const [loading,setLoading]=useState(false);
-  useEffect(()=>{
-    setLoading(true);
-    try {
-      const userData=localStorage.getItem("UserData");
-      setUser(JSON.parse(userData));
-      
-const formatIST = (utcTime) => {
+  const formatIST = (utcTime) => {
   return new Date(utcTime).toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
     day: "2-digit",
@@ -21,6 +15,13 @@ const formatIST = (utcTime) => {
     hour12: true
   });
 }; // console.log(JSON.parse(userData));
+  useEffect(()=>{
+    setLoading(true);
+    try {
+      const userData=localStorage.getItem("UserData");
+      setUser(JSON.parse(userData));
+      
+
     } catch (error) {
       console.log(error);
       alert("Error fetching user data");
@@ -37,7 +38,7 @@ const formatIST = (utcTime) => {
       <p><strong>Name:</strong>{user?.name}</p>
       <p><strong>Email:</strong>{user?.email}</p>
       <p><strong>isVerified:</strong>{user?.isVerified?"Yes":"No"}</p>
-      <p><strong>createdAt:</strong> {formatIST(user.createdAt)}</p>
+      <p><strong>createdAt:</strong> {formatIST(user?.createdAt)}</p>
     </div>
   )
 }

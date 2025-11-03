@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom"
-import axio from "../api/axiosInstance";
+import axiosInstance from "../api/axiosInstance";
 
 const Navbar = () => {
     const navigate = useNavigate();
@@ -8,7 +8,15 @@ const Navbar = () => {
 
     const handleLogOut = async () => {
         try {
-            await axio.post("/log-out");
+            const token=localStorage.getItem("token");
+            await axiosInstance.post("/auth/log-out",{},{
+                headers:{
+                    Authorization:`Bearer ${token}`,
+                },
+            });
+            localStorage.removeItem("token");
+            localStorage.removeItem("UserData");
+            window.location.href="/login";
         } catch (error) {
             console.log("Error while logging out", error);
         } finally {
