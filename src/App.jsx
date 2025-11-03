@@ -15,7 +15,7 @@ function App() {
   return (
     <>
       <Navbar />
-      <div className='container'>
+      {/* <div className='container'>
         <Routes>
           <Route path='/' element={<Navigate to="/login" />} />
           <Route path='/login' element={<Login />} />
@@ -28,7 +28,7 @@ function App() {
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
 
         </Routes>
-      </div>
+      </div> */}
     </>
   )
 }
