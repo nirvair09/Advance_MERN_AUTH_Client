@@ -19,9 +19,9 @@ function App() {
         <Routes>
           <Route path='/' element={<Navigate to="/login" />} />
           <Route path='/login' element={<Login />} />
-          {/* <Route path="/signup" element={<Signup />} />
+          <Route path="/signup" element={<Signup />} />
          
-          <Route path="/forget-password" element={<ForgotPassword />} />
+          {/* <Route path="/forget-password" element={<ForgotPassword />} />
           <Route path="/reset/:resetPasswordToken" element={<ResetPassword />} />
           <Route path="/verify/:token" element={<Verify />} />
 

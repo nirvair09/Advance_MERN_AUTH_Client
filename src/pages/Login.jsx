@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
@@ -29,7 +28,7 @@ const Login = () => {
     return (
         <div className='container'>
             <h2>Login Form</h2>
-            <form>
+            <form onSubmit={handleSubmit}>
                 {/* <label>Name</label>
             <input
             name='name'
@@ -59,11 +58,11 @@ const Login = () => {
                 <button
                     type='submit'
                     disabled={loading}
-                    onClick={handleSubmit}>{loading ? "Loading" : "Login"}</button>
+                   >{loading ? "Loading" : "Login"}</button>
 
             </form>
             <p>Dont have an account,create one now!!
-                <Link navigate="signup">SignUp</Link>
+                <Link to="/signup"> SignUp Now</Link>
             </p>
 
         </div>
