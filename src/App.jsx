@@ -10,6 +10,9 @@ import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
 import Dashboard from './pages/Dashboard'
 import ProtectedRoute from './components/ProtectedRoute'
+import RedirectIfAuthenticated from './components/RedirectIfAuthenticated'
+import Verify from './pages/Verify'
+
 function App() {
 
   return (
@@ -18,16 +21,14 @@ function App() {
       <div className='container'>
         <Routes>
           <Route path='/' element={<Navigate to="/login" />} />
-          <Route path='/login' element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
+          <Route path='/login' element={<RedirectIfAuthenticated><Login /></RedirectIfAuthenticated>} />
+          <Route path="/signup" element={<RedirectIfAuthenticated><Signup /></RedirectIfAuthenticated>} />
          
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-{/*     
+    
           <Route path="/forget-password" element={<ForgotPassword />} />
-          <Route path="/reset/:resetPasswordToken" element={<ResetPassword />} />
-          <Route path="/verify/:token" element={<Verify />} /> */}
-
-
+          <Route path="/reset-password/:resetPasswordToken" element={<ResetPassword />} />
+          <Route path="/verify/:token" element={<Verify />} /> 
         </Routes>
       </div>
     </>

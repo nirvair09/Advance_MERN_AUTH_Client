@@ -5,41 +5,32 @@ const Navbar = () => {
     const navigate = useNavigate();
     const token = localStorage.getItem("token");
 
-
     const handleLogOut = async () => {
         try {
-            const token=localStorage.getItem("token");
-            await axiosInstance.post("/auth/log-out",{},{
-                headers:{
-                    Authorization:`Bearer ${token}`,
-                },
-            });
-            localStorage.removeItem("token");
-            localStorage.removeItem("UserData");
-            window.location.href="/login";
+            await axiosInstance.post("/auth/log-out");
         } catch (error) {
             console.log("Error while logging out", error);
         } finally {
-            localStorage.removeItem("token");
+            localStorage.clear();
             navigate('/login');
         }
     };
+
     return (
         <nav className="nav">
-            <Link to="/">AuthApp</Link>
-            <div className="nav-right">
+            <Link to={token ? "/dashboard" : "/"} className="nav-logo">SecureAuth</Link>
+            <div className="nav-links">
                 {token ? (
                     <>
-                        <Link to="/dashboard">DashBoard</Link>
-                        <button className="link-btn" onClick={handleLogOut}>Log Out</button>
+                        <Link to="/dashboard">Dashboard</Link>
+                        <button className="logout-btn" onClick={handleLogOut}>Sign Out</button>
                     </>
                 ) : (
                     <>
                         <Link to="/login">Login</Link>
-                        <Link to="/signup">SignUp</Link>
+                        <Link to="/signup">Sign Up</Link>
                     </>
                 )}
-
             </div>
         </nav>
     )

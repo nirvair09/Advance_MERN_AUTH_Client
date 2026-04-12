@@ -2,7 +2,6 @@ import axiosInstance from "../api/axiosInstance";
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom";
 
-
 const Signup = () => {
     const navigate = useNavigate();
     const [form, setForm] = useState({
@@ -12,96 +11,92 @@ const Signup = () => {
         confirm_password: "",
     });
     const [loading, setLoading] = useState(false);
+
     const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (form.password !== form.confirm_password) {
+            return alert("Passwords do not match");
+        }
+        
         setLoading(true);
         try {
-
-            if (form.password !== form.confirm_password) {
-                alert("Password and Confirm_password dont match");
-            } else {
-                //dont send confirm password too ,its just for frontend checking ,
-                // it will give error for backend if send
-                const {name,email,password}=form;
-                console.log("Sending signup request:", form);
-console.log("Final URL:", axiosInstance.defaults.baseURL + "/auth/sign-in");
-
-                const res = await axiosInstance.post('/auth/sign-in', {name,email,password});
-
-                navigate('/login');
-
-            }
-
-
+            const { name, email, password } = form;
+            await axiosInstance.post('/auth/sign-in', { name, email, password });
+            alert("Registration successful! Please check your email for verification.");
+            navigate('/login');
         } catch (error) {
-            console.log("Signup error:", error);
-  if (error.response) {
-    console.log("Response data:", error.response.data);
-    console.log("Response status:", error.response.status);
-    console.log("Response headers:", error.response.headers);
-  }
-  alert(error.response?.data?.message || "Sign Up Failed");
-        }
-        finally {
+            alert(error.response?.data?.message || "Sign Up Failed");
+        } finally {
             setLoading(false);
         }
     }
 
     return (
         <div className="container">
-            <h2>SignUp Form</h2>
-            <form onSubmit={handleSubmit} method="POST">
+            <div className="card">
+                <h2>Create Account</h2>
+                <p className="subtitle">Join us today to get started</p>
+                
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label>Full Name</label>
+                        <input
+                            name="name"
+                            type="text"
+                            placeholder="John Doe"
+                            value={form.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                <label>Name</label>
-                <input
-                    name="name"
-                    type="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className="form-group">
+                        <label>Email Address</label>
+                        <input
+                            name="email"
+                            type="email"
+                            placeholder="name@example.com"
+                            value={form.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
+                    <div className="form-group">
+                        <label>Password</label>
+                        <input
+                            name="password"
+                            type="password"
+                            placeholder="••••••••"
+                            value={form.password}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                <label>Email</label>
-                <input
-                    name="email"
-                    type="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className="form-group">
+                        <label>Confirm Password</label>
+                        <input
+                            name="confirm_password"
+                            type="password"
+                            placeholder="••••••••"
+                            value={form.confirm_password}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
+                    <button type='submit' disabled={loading}>
+                        {loading ? "Creating account..." : "Create Account"}
+                    </button>
+                </form>
 
-                <label>Password</label>
-                <input
-                    name="password"
-                    type="password"
-                    value={form.password}
-                    onChange={handleChange}
-                    required
-                />
-
-
-                <label>Confirm Password</label>
-                <input
-                    name="confirm_password"
-                    type="password"
-                    value={form.confirm_password}
-                    onChange={handleChange}
-                    required
-                />
-
-
-                <button type='submit'
-                    disabled={loading}>
-                    {loading ? "loading" : "SignUp"}
-                </button>
-            </form>
-            <p>Already have an account
-                <Link to="/login"> Log In</Link>
-            </p>
+                <p className="footer-text">
+                    Already have an account? <Link to="/login">Sign in</Link>
+                </p>
+            </div>
         </div>
     )
 }

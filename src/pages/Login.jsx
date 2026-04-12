@@ -3,9 +3,7 @@ import { useState } from 'react';
 import axiosInstance from "../api/axiosInstance";
 
 const Login = () => {
-
     const navigate = useNavigate();
-
     const [form, setForm] = useState({ email: "", password: "" });
     const [loading, setLoading] = useState(false);
 
@@ -16,58 +14,56 @@ const Login = () => {
         setLoading(true);
         try {
             const res = await axiosInstance.post("/auth/log-in", form);
-            // console.log(res.data.user);
             localStorage.setItem("token", res.data.token);
-            localStorage.setItem("UserData",JSON.stringify(res.data.user));
+            localStorage.setItem("UserData", JSON.stringify(res.data.user));
             navigate("/dashboard");
         } catch (err) {
             alert(err?.response?.data?.message || "Login failed");
-        }
-        finally {
+        } finally {
             setLoading(false);
         }
     };
 
     return (
         <div className='container'>
-            <h2>Login Form</h2>
-            <form onSubmit={handleSubmit} method='POST'>
-                {/* <label>Name</label>
-            <input
-            name='name'
-            type='name'
-            value={form.name}
-            onChange={handleChange}
-            required/> */}
+            <div className='card'>
+                <h2>Welcome Back</h2>
+                <p className='subtitle'>Please enter your details to sign in</p>
+                
+                <form onSubmit={handleSubmit}>
+                    <div className='form-group'>
+                        <label>Email Address</label>
+                        <input
+                            name='email'
+                            type='email'
+                            placeholder='name@example.com'
+                            value={form.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                <label>Email</label>
-                <input
-                    name='email'
-                    type='email'
-                    value={form.email}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className='form-group'>
+                        <label>Password</label>
+                        <input
+                            name='password'
+                            type='password'
+                            placeholder='••••••••'
+                            value={form.password}
+                            onChange={handleChange}
+                            required 
+                        />
+                    </div>
 
-                <label>Password</label>
-                <input
-                    name='password'
-                    value={form.password}
-                    type='password'
-                    onChange={handleChange}
-                    required />
+                    <button type='submit' disabled={loading}>
+                        {loading ? "Signing in..." : "Sign In"}
+                    </button>
+                </form>
 
-
-                <button
-                    type='submit'
-                    disabled={loading}
-                   >{loading ? "Loading" : "LogIn"}</button>
-
-            </form>
-            <p>Dont have an account,create one now!!
-                <Link to="/signup"> SignUp Now</Link>
-            </p>
-
+                <p className='footer-text'>
+                    Don't have an account? <Link to="/signup">Sign up for free</Link>
+                </p>
+            </div>
         </div>
     )
 }
